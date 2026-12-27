@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --studio-navy: #060B19;
+  --studio-slate: #0D152B;
+  --studio-cyan: #00E5FF;
+  --studio-gold: #FFD700;
+  --studio-crimson: #FF2E54;
+  --studio-emerald: #10B981;
+}
+
+@theme inline {
+  --color-background: var(--studio-navy);
+  --color-foreground: #F8FAFC;
+  --color-studio-navy: #060B19;
+  --color-studio-slate: #0D152B;
+  --color-studio-cyan: #00E5FF;
+  --color-studio-gold: #FFD700;
+  --font-sans: "Noto Sans Bengali", "Noto Sans Devanagari", "Plus Jakarta Sans", "Nirmala UI", sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: #060B19;
+  color: #F8FAFC;
+  font-family: "Noto Sans Bengali", "Noto Sans Devanagari", "Plus Jakarta Sans", "Nirmala UI", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Studio glass card */
+.studio-glass {
+  background: linear-gradient(155deg, rgba(16, 28, 56, 0.84) 0%, rgba(8, 14, 32, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.studio-glass-gold {
+  background: linear-gradient(155deg, rgba(28, 24, 12, 0.82) 0%, rgba(10, 14, 30, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 215, 0, 0.08), inset 0 1px 0 rgba(255, 215, 0, 0.16);
+}
+
+/* Perspective studio stage grid */
+.studio-floor-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.11) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(600px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 88%);
+}
+
+@keyframes beam-sweep-left {
+  0%, 100% {
+    transform: rotate(-22deg) translateX(-4%);
+    opacity: 0.42;
+  }
+  50% {
+    transform: rotate(-6deg) translateX(6%);
+    opacity: 0.72;
+  }
+}
+
+@keyframes beam-sweep-right {
+  0%, 100% {
+    transform: rotate(22deg) translateX(4%);
+    opacity: 0.4;
+  }
+  50% {
+    transform: rotate(7deg) translateX(-6%);
+    opacity: 0.68;
+  }
+}
+
+.animate-beam-left {
+  animation: beam-sweep-left 9s ease-in-out infinite;
+}
+
+.animate-beam-right {
+  animation: beam-sweep-right 11s ease-in-out infinite;
+}
